@@ -1,10 +1,43 @@
 #include <boost/ut.hpp>
 #include <iostream>
+#include <limits>
 #include <pqrs/osx/chrono/extra/nlohmann_json.hpp>
 
 void run_nlohmann_json_test() {
   using namespace boost::ut;
   using namespace boost::ut::literals;
+
+  "absolute time point JSON checks the unsigned range"_test = [] {
+    using pqrs::osx::chrono::absolute_time_point;
+    constexpr auto max = std::numeric_limits<uint64_t>::max();
+
+    expect(nlohmann::json(max).get<absolute_time_point>() == absolute_time_point(max));
+    expect(throws<pqrs::json::unmarshal_error>([] {
+      nlohmann::json(-1).get<absolute_time_point>();
+    }));
+    expect(throws<pqrs::json::unmarshal_error>([] {
+      nlohmann::json(0x1p64).get<absolute_time_point>();
+    }));
+  };
+
+  "absolute time duration JSON checks the signed range and truncates toward zero"_test = [] {
+    using pqrs::osx::chrono::absolute_time_duration;
+    constexpr auto min = std::numeric_limits<int64_t>::min();
+    constexpr auto max = std::numeric_limits<int64_t>::max();
+
+    expect(nlohmann::json(min).get<absolute_time_duration>() == absolute_time_duration(min));
+    expect(nlohmann::json(max).get<absolute_time_duration>() == absolute_time_duration(max));
+    expect(nlohmann::json(-12.75).get<absolute_time_duration>() == absolute_time_duration(-12));
+    expect(throws<pqrs::json::unmarshal_error>([] {
+      nlohmann::json(uint64_t{max} + 1).get<absolute_time_duration>();
+    }));
+    expect(throws<pqrs::json::unmarshal_error>([] {
+      nlohmann::json(0x1p63).get<absolute_time_duration>();
+    }));
+    expect(throws<pqrs::json::unmarshal_error>([] {
+      nlohmann::json(-0x1.0000000000001p63).get<absolute_time_duration>();
+    }));
+  };
 
   "absolute_time_point json"_test = [] {
     {
