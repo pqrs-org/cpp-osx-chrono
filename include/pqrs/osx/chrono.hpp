@@ -1,6 +1,6 @@
 #pragma once
 
-// pqrs::osx::chrono v2.5.0
+// pqrs::osx::chrono v2.6.0
 
 // (C) Copyright Takayama Fumihiko 2019.
 // Distributed under the Boost Software License, Version 1.0.
