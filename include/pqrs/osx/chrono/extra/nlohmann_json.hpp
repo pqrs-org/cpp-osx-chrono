@@ -13,7 +13,8 @@ inline void to_json(nlohmann::json& j, const absolute_time_duration& p) {
 }
 
 inline void from_json(const nlohmann::json& j, absolute_time_duration& p) {
-  p = absolute_time_duration(json::get_checked_integer<int64_t>(j, "json"));
+  p = absolute_time_duration(json::get_checked_integer<int64_t>(j,
+                                                                "json"));
 }
 
 inline void to_json(nlohmann::json& j, const absolute_time_point& p) {
@@ -21,6 +22,7 @@ inline void to_json(nlohmann::json& j, const absolute_time_point& p) {
 }
 
 inline void from_json(const nlohmann::json& j, absolute_time_point& p) {
-  p = absolute_time_point(json::get_checked_integer<uint64_t>(j, "json"));
+  p = absolute_time_point(json::get_checked_integer<uint64_t>(j,
+                                                              "json"));
 }
 } // namespace pqrs::osx::chrono
